@@ -1370,6 +1370,7 @@ else {
 }
 if ($latestRender) {
     $notes.Add("latest render found: $latestRender")
+    $renderHash = (Get-FileHash -LiteralPath $latestRender -Algorithm SHA256).Hash
     $timelineMarks = New-Object 'System.Collections.Generic.List[double]'
 
     if (Test-Path -LiteralPath $hyperframesDir) {
@@ -1386,6 +1387,9 @@ if ($latestRender) {
 
     Add-ReviewTimestamp -Bucket $timelineMarks -Value 0
     Add-ReviewTimestamp -Bucket $timelineMarks -Value 0.03
+    Add-ReviewTimestamp -Bucket $timelineMarks -Value 0.1
+    Add-ReviewTimestamp -Bucket $timelineMarks -Value 1.2
+    Add-ReviewTimestamp -Bucket $timelineMarks -Value 2
     Add-ReviewTimestamp -Bucket $timelineMarks -Value 3
     Add-ReviewTimestamp -Bucket $timelineMarks -Value 10
 
@@ -1399,7 +1403,7 @@ if ($latestRender) {
     }
 
     $requiredMarks = New-Object 'System.Collections.Generic.List[double]'
-    foreach ($value in @(0, 0.03, 3, 10)) {
+    foreach ($value in @(0, 0.03, 0.1, 1.2, 2, 3, 10)) {
         Add-ReviewTimestamp -Bucket $requiredMarks -Value $value
     }
     foreach ($scene in $sceneClips) {
@@ -1425,6 +1429,12 @@ else {
 
 $reportLines = @()
 $reportLines += "# Draft QA"
+if ($latestRender) {
+    if ((Get-FileHash -LiteralPath $latestRender -Algorithm SHA256).Hash -ne $renderHash) {
+        $issues.Add("Render changed during inspection. Run QA again.")
+    }
+    $reportLines += "Candidate SHA256: $renderHash"
+}
 $reportLines += ""
 $reportLines += "VideoDir: $videoRoot"
 $reportLines += "CheckedAt: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')"
@@ -1471,7 +1481,6 @@ Set-Content -LiteralPath $reportPath -Value $reportLines -Encoding utf8
 
 if ($latestRender) {
     $pendingReviewPath = Join-Path $reviewDir "human-visual-review-pending.md"
-    $renderHash = (Get-FileHash -LiteralPath $latestRender -Algorithm SHA256).Hash
     $automatedStatus = if ($issues.Count -gt 0) { "BLOCKED" } else { "PASS" }
     $pendingLines = @(
         "# Human Visual Review Pending",
@@ -1482,7 +1491,9 @@ if ($latestRender) {
         "Candidate SHA256: ``$renderHash``",
         "Frame evidence directory: ``$(Join-Path $reviewDir 'qa-frames-current')``",
         "",
-        "Complete the checks below, cite opened JPG/PNG evidence, then save the accepted record as ``review\human-visual-review-vNN.md``.",
+        "Use PASS plus observations for each check. For an inapplicable item use N/A with a reason. Cite images you opened, one project-relative path per Evidence files opened line.",
+        "Watch the whole candidate at normal speed with sound. Record PASS plus a timed observation (mm:ss). Only an explicit waiver for this render permits USER_WAIVED. See docs/project-contract.md.",
+        "Save the completed record as ``review\human-visual-review-vNN.md``. Change Status to PASS only after the review succeeds.",
         "",
         "- First visible frame:",
         "- Subtitle readability:",
@@ -1492,6 +1503,7 @@ if ($latestRender) {
         "- Transition artifacts:",
         "- Static-card duration:",
         "- Audio review:",
+        "- Continuous 1x playback with sound:",
         "- Closing beat:",
         "",
         "For presenter-led-mixed-media-v1, resolve every check below with PASS plus inspected timestamps, or N/A plus the reason. These are finished-render observations, not plan labels.",

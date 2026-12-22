@@ -35,7 +35,7 @@ Before calling wrap-up done, the project must already have these package-ready a
    - fallback: latest approved file in `final/` or `review/`.
 2. QA:
    - `review/draft-qa-report.md` or `publish/draft-qa-report.md`;
-   - report must contain `PASS`.
+   - require a passing Issues section and the same candidate SHA256 in the report and the human review. Check the separate playback result in `docs/project-contract.md`.
 3. Subtitles, when narration/subtitles exist:
    - `publish/字幕.srt`, or the latest approved display/realigned SRT;
    - no mojibake-like replacement characters.

@@ -6,12 +6,12 @@
     {
       "source": "README.md",
       "destination": "README.md",
-      "sha256": "12c5ac3bc414f2cb673d0c9f4c1ecafd2eafd6d17aef22db10b39ad5583d2979"
+      "sha256": "49453eb917b7cb7cadc5932438adc1297c010a41871f3428bceeac14baffc5df"
     },
     {
       "source": "CHANGELOG.md",
       "destination": "CHANGELOG.md",
-      "sha256": "002d388a6f817d7538c11ce7d53de301550a32f8e923173bd846fdeafc3808bd"
+      "sha256": "064de3ca35349ff96c88234b8e6e2df588f508b59b109ea0c4729c9f3ce07f59"
     },
     {
       "source": "LICENSE",
@@ -61,7 +61,7 @@
     {
       "source": "docs/workflow-thread-map.md",
       "destination": "docs/workflow-thread-map.md",
-      "sha256": "f2367d6ab880dd69696741d9c6919d6d30355d4f7fcd48e95605a4573df07081"
+      "sha256": "207a697e90ca39327f4ad21d88d5b8ffb06964d53b2a129366960d52c44483aa"
     },
     {
       "source": "docs/first-real-run.md",
@@ -81,7 +81,7 @@
     {
       "source": "docs/project-contract.md",
       "destination": "docs/project-contract.md",
-      "sha256": "9590cd6b610acccfce7c1c69291fedff6b85c0bec91f3497df36c9015ffa832a"
+      "sha256": "d95fc9f53e47470fca5e3fe70ac28570e95b726fca4e821c36318a547d789926"
     },
     {
       "source": "docs/cover-system.md",
@@ -201,7 +201,7 @@
     {
       "source": "examples/minimal-video-project/draft/visual-plan/material-beat-map.md",
       "destination": "examples/minimal-video-project/draft/visual-plan/material-beat-map.md",
-      "sha256": "a87049ea7b5cbc35cc5210b1bb8c66a66152f2d0ee043f08a24073e7fa1b620f"
+      "sha256": "b44281767553a64dbe31017bb1cda109c8e7e4d7b68b6b561e39c07aac453ae7"
     },
     {
       "source": "examples/minimal-video-project/draft/web-assets/source-candidates.md",
@@ -326,7 +326,7 @@
     {
       "source": "scripts/invoke-video-wrap-up.ps1",
       "destination": "scripts/invoke-video-wrap-up.ps1",
-      "sha256": "60b1d6a9ba74b6c5937e15ed780dec28e9fc07e68fea9bf39ea9770a99bbc4e8"
+      "sha256": "751f416f8388f428aaf244bc182795901eaeb0fa1069f13cb64a27e5ac1e363b"
     },
     {
       "source": "scripts/test-video-publish-copy.ps1",
@@ -336,7 +336,7 @@
     {
       "source": "scripts/run-video-draft-qa.ps1",
       "destination": "scripts/run-video-draft-qa.ps1",
-      "sha256": "2da074f5d71ba234c32b85bd0866fa7ac62a29faf996e63373be07c1399681d1"
+      "sha256": "27ed98bc1254cecd3541724ea82e381836a1a6ba6a513edb6f9f47fc39bfd2a3"
     },
     {
       "source": "scripts/test-workflow-capabilities.ps1",
@@ -351,12 +351,12 @@
     {
       "source": "scripts/update-video-project-state.ps1",
       "destination": "scripts/update-video-project-state.ps1",
-      "sha256": "6cce13aa555a3cdeb93c9e8f71ad36b5ac68960c2804162340789d0614760185"
+      "sha256": "e8eb5a829e12a3c64c8a4f1e4a64a4f709e396ec74b84ce5215518746fdd659a"
     },
     {
       "source": "scripts/test-video-human-visual-review.ps1",
       "destination": "scripts/test-video-human-visual-review.ps1",
-      "sha256": "5c0e7e59852dd5ff03fee722a7e47956654420cb2f483e123f4918439cfec659"
+      "sha256": "fe0397f4113ebfb9b4e9b9ef7fee7fddb4705f9567a5f3ff101de6edddb0e4f1"
     },
     {
       "source": "scripts/test-video-orientation-decision.ps1",
@@ -496,7 +496,7 @@
     {
       "source": "tests/video-project-state.tests.ps1",
       "destination": "tests/video-project-state.tests.ps1",
-      "sha256": "23e705d03a9e2032f8ce2d50d0a6d109bafa6e731e063675be312ca5fba26472"
+      "sha256": "325505c783e4a201cc1bdc6f0207bc5022b5dc3671a9c06a19668e00c4531b41"
     },
     {
       "source": "tests/video-visual-task-coverage.tests.ps1",
@@ -506,7 +506,7 @@
     {
       "source": "tests/video-human-visual-review.tests.ps1",
       "destination": "tests/video-human-visual-review.tests.ps1",
-      "sha256": "5b6f9982f9f5bf5b73e622004785bb353c85fb3065f2f06370ee71c4b0ddf7b3"
+      "sha256": "6776d31dc6debeec2e2238a6829e765d8cec9dc8dff227c03234301af6bff2a0"
     },
     {
       "source": "tests/video-material-visual-task.tests.ps1",
@@ -521,12 +521,12 @@
     {
       "source": ".agents/skills/zimeiti-video-workflow/SKILL.md",
       "destination": ".agents/skills/zimeiti-video-workflow/SKILL.md",
-      "sha256": "2c1424e5b11196bd1709549fa496b83cd00a8504809e3254ac373b134d57bdd0"
+      "sha256": "17f57683955b068b036e6586ee8c5b6409ce421f9c949dc21a55a989d8dad302"
     },
     {
       "source": ".agents/skills/zimeiti-video-workflow/references/pipeline.md",
       "destination": ".agents/skills/zimeiti-video-workflow/references/pipeline.md",
-      "sha256": "2e7dae8c5061a19836576061a2708d51d1de1ab378eec7e2c7101a974125e182"
+      "sha256": "e9c5981afd6fb17ed182b4fadbd6be19d0d87e340b7e4a0656b31fe4f9f015c3"
     },
     {
       "source": ".agents/skills/zimeiti-video-workflow/references/screen-ownership-contract.md",
@@ -541,32 +541,32 @@
     {
       "source": ".agents/skills/zimeiti-video-workflow/references/stage-topic.md",
       "destination": ".agents/skills/zimeiti-video-workflow/references/stage-topic.md",
-      "sha256": "f7a09e2bd2756154cf5dc7a402b461985c481f6b722f4745d2d153aa6e6c36e6"
+      "sha256": "fd93821718911fe6ec9abbe5dfe41f75bbbad48fc66f551da9a9c6b16a48dfe2"
     },
     {
       "source": ".agents/skills/zimeiti-video-workflow/references/stage-script-tts.md",
       "destination": ".agents/skills/zimeiti-video-workflow/references/stage-script-tts.md",
-      "sha256": "703a637f026f033e2acbd26c1400086079c29ce3290b9e14ba2292e0c22670bb"
+      "sha256": "72817c01a049db6863e2d97ab59e35676ac48912cf0e3250f47244c558d93cd6"
     },
     {
       "source": ".agents/skills/zimeiti-video-workflow/references/stage-material.md",
       "destination": ".agents/skills/zimeiti-video-workflow/references/stage-material.md",
-      "sha256": "44b183d2b37c33d008d3b8d146ad232f17366a82b73e869724eebb7432776f8b"
+      "sha256": "014737325ddf5e66e808bbf7a4297137cb9c759c8653a1ce2773953fe7dfe753"
     },
     {
       "source": ".agents/skills/zimeiti-video-workflow/references/stage-assembly.md",
       "destination": ".agents/skills/zimeiti-video-workflow/references/stage-assembly.md",
-      "sha256": "272a64216f57e3413cb97a220bd42b4a18e884dc464f3b14fb02430dbf6c74eb"
+      "sha256": "0d5694f270c4d45bb2fb6880ea269bb3f315d0c668c8775dab1d32342f7fcf84"
     },
     {
       "source": ".agents/skills/zimeiti-video-workflow/references/stage-qa.md",
       "destination": ".agents/skills/zimeiti-video-workflow/references/stage-qa.md",
-      "sha256": "de834fe36b5f737a5504ee8533d73f11f0aa4a13bc44b251eaeaa5e4a8a237f3"
+      "sha256": "d874b6f1ad28234a93ceb68aafc02105aeb92c9f64c1c4a1467f3b82b483da23"
     },
     {
       "source": ".agents/skills/zimeiti-video-workflow/references/stage-publish-wrap-up.md",
       "destination": ".agents/skills/zimeiti-video-workflow/references/stage-publish-wrap-up.md",
-      "sha256": "b82bea68e6382e2144dbf314759e160ca1165276abe454b1037610169487477e"
+      "sha256": "2d038a67913fea52dee3b16ca59174058c8ba5df0e0024d11905d937da1b75fd"
     },
     {
       "source": ".agents/skills/zimeiti-video-workflow/references/publish-copy-contract.md",
@@ -586,7 +586,7 @@
     {
       "source": ".agents/skills/zimeiti-video-wrap-up/references/wrap-up-checklist.md",
       "destination": ".agents/skills/zimeiti-video-wrap-up/references/wrap-up-checklist.md",
-      "sha256": "9cadb19c050d71a16417681ce9bed31e15f88576aa7093cd6d3b8adee1031d52"
+      "sha256": "742e196e8904d6163814902a23d505b3e0977a80b1ef115df7960d2d67a15d0e"
     },
     {
       "source": "packaging/trae-work/README.md",

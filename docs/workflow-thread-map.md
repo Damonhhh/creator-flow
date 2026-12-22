@@ -10,7 +10,7 @@
 flowchart TB
   subgraph MAIN["主生产线程：把一个选题做成发布包"]
     direction LR
-    T["Topic<br/>选题 · 评分"] --> S["Script TTS<br/>脚本 · 音频 · 字幕 · 画幅"]
+    T["Topic<br/>选题 · 评分"] --> S["Script TTS<br/>脚本与画面草案 · 音频 · 字幕 · 画幅"]
     S --> M["Material<br/>来源 · 逐句素材 · visual plan"]
     M --> A["Assembly<br/>组装 · 渲染"]
     A --> Q["QA<br/>进入验收"]
@@ -53,7 +53,7 @@ flowchart TB
     direction LR
     E0["开工前读 project-state.json"] --> E1["每个阶段留下完成证据<br/>文件 · 命令结果 · 人工记录"]
     E1 --> E2["更新 currentStage<br/>stageStatus · nextAction · blockers"]
-    AQ["自动 QA"] -->|"PASS"| HQ["人工关键帧复核<br/>绑定当前成片 SHA256"]
+    AQ["自动 QA"] -->|"PASS"| HQ["人工关键帧复核与原速带声审看<br/>绑定当前成片 SHA256"]
     AQ -->|"FAIL"| R{"问题归属"}
     HQ -->|"PASS"| DONE["可以进入发布收尾"]
     HQ -->|"FAIL"| R
@@ -91,14 +91,14 @@ flowchart TB
 - 主线只负责生产。一个阶段没有文件、命令结果或人工验收记录，就不算完成。
 - 用户判断线会在关键点和主线交汇。CreatorFlow 可以整理选项、执行和检查，但账号定位、内容判断、私人声音和发布决定仍然归使用者。
 - 依赖线是旁路。安装 Agent Reach、IndexTTS2 或 HyperFrames 只会解决当前工具缺口，不会自动把生产状态推进到下一阶段。一次 `-AcceptAction` 只授权一个准确动作。
-- QA 包含两道门：自动检查和人工关键帧复核。任意一道失败，都要退回题目、脚本、素材或组装的真正责任阶段。
+- 自动检查通过后，人工检查关键帧，再原速带声看完全片。未完成的项目留在复核阶段。单版豁免的范围见[项目契约](project-contract.md)。
 
 ## 六个阶段各自交什么
 
 | 阶段 | 开工条件 | 主要交付 | 进入下一阶段前 |
 | --- | --- | --- | --- |
 | Topic | 用户想法、信号或来源线索 | 选题结论、评分、风险和证据 | 人能用一句话说清观众会带走什么 |
-| Script TTS | 已通过的选题 | 锁定脚本、实际音频、SRT 和画幅决定 | 脚本、音频和字幕时间一致 |
+| Script TTS | 已通过的选题 | 逐句画面草案、锁定脚本、实际音频、SRT 和画幅决定 | 每句都有能找到的画面，录音后校准时间 |
 | Material | 锁定脚本和方向 | 来源候选、逐句视觉任务、本地素材和 visual plan | 每个句子有可执行的视觉任务，缺口已补齐或明确免除 |
 | Assembly | 素材和 visual plan 已完成 | 可检查的组装工程和候选成片 | 工程检查通过，每个视觉任务在成片中真正出现 |
 | QA | 候选成片和项目证据 | 自动 QA 报告、关键帧和绑定成片 SHA256 的人工复核 | 自动 QA 和人工复核都通过 |
