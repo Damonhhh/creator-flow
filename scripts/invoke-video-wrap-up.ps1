@@ -424,21 +424,11 @@ function Test-CoverVisualQaPass {
   }
 }
 
-function Test-QaReport {
-  param([string]$ReportPath)
-  if (-not (Test-Path -LiteralPath $ReportPath)) {
-    throw "QA report missing: $ReportPath"
-  }
-  $text = Get-Content -LiteralPath $ReportPath -Encoding UTF8 -Raw
-  if ($text -notmatch "(?m)^-\s*PASS\s*$" -and $text -notmatch "QA：通过|草稿 QA：通过|QA passed") {
-    throw "QA report does not contain PASS: $ReportPath"
-  }
-}
-
 function Test-HumanVisualReviewPass {
   param(
     [string]$VideoRoot,
-    [string]$VideoPath
+    [string]$VideoPath,
+    [string]$ReportPath
   )
 
   $validator = Join-CreatorFlowPath -BasePath $ProjectRoot -RelativePath "scripts/test-video-human-visual-review.ps1"
@@ -446,7 +436,7 @@ function Test-HumanVisualReviewPass {
     throw "Missing human visual review validator: $validator"
   }
 
-  $json = & $validator -VideoDir $VideoRoot -VideoPath $VideoPath
+  $json = & $validator -VideoDir $VideoRoot -VideoPath $VideoPath -QaReport $ReportPath
   if (-not $json) {
     throw "Human visual review validator returned no result: $validator"
   }
@@ -506,8 +496,10 @@ if (-not (Test-Path -LiteralPath $qaReport)) {
     (Join-Path $publishDir "QA报告.md")
   )
 }
-Test-QaReport $qaReport
-$humanVisualReview = Test-HumanVisualReviewPass -VideoRoot $resolvedVideoDir -VideoPath $finalVideoPath
+$humanVisualReview = Test-HumanVisualReviewPass -VideoRoot $resolvedVideoDir -VideoPath $finalVideoPath -ReportPath $qaReport
+if ($humanVisualReview.reviewedVideoSha256 -ne $videoHash) {
+  throw "Render changed during wrap-up. Run QA again."
+}
 
 $publishVideo = Join-Path $publishDir "成片.mp4"
 Copy-IfChanged -Source $finalVideoPath -Destination $publishVideo | Write-Host
@@ -550,6 +542,7 @@ $qaStamp = [ordered]@{
   publishQaReport = $publishQa
   humanVisualReview = $humanVisualReview.reviewPath
   humanVisualReviewSha256 = $humanVisualReview.reviewedVideoSha256
+  audiovisualReview = $humanVisualReview.audiovisualReview
   subtitle = $publishSubtitle
   subtitleInfo = $subtitleInfo
 }
@@ -633,6 +626,7 @@ $manifest = [ordered]@{
   publishCopyPass = $publishCopyPass.path
   publishCopyContract = $publishCopyContractResult
   qaReport = $publishQa
+  audiovisualReview = $humanVisualReview.audiovisualReview
   humanVisualReview = $humanVisualReview.reviewPath
   latestRender = Join-Path $reviewDir "latest-render.json"
   qaStamp = Join-Path $reviewDir "qa-stamp.json"

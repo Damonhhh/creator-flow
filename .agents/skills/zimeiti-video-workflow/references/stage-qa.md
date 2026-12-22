@@ -21,7 +21,8 @@ Use this stage before first draft delivery, after any render revision, and befor
 
 ## Actions
 
-- Run the project draft QA script.
+- Run the project draft QA script. Check the first two seconds and the first clear result. Compare reference-based cuts with their source intervals.
+- Inspect the frame evidence, then play the entire render continuously at 1x with sound. Listen for competing voices and timing drift. If playback cannot be verified, leave `awaiting_human_review`. See `docs/project-contract.md` for the exact fields and the limited per-render waiver. A waiver never counts as observed playback.
 - Inspect the first visible frame, near 0.03s, around 3s, and several later proof/caption frames by eye.
 - Inspect every scene at its full-entry or midpoint peak, not only at scene boundaries. Titles, chips, labels, proof cards, and captions often collide only after all entrance animations have completed.
 - Check subtitle readability, timing drift, and whether captions match the final audio/script.
@@ -77,7 +78,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\test-video-human-v
 ## Completion Evidence
 
 - Automated QA: `review\draft-qa-report.md` from `run-video-draft-qa.ps1`, including `Issues` and `Warnings`.
-- Human Visual Review: `review\human-visual-review-vNN.md` contains PASS, current render SHA256, required visual checks, and paths to image evidence actually opened.
+- Human Visual Review requires the current passing report, a matching SHA256 in the completed review, opened image paths and a separate playback result. Rerun QA for older unbound reports.
 - Visual Task Review: `visual-task-v1` projects have a passing `hyperframes-app\visual-task-coverage.json`, and the human review records `Visual-task coverage` against actual render frames.
 - Carryover Review: `draft\production-carryover.md` is filled and at least one visible/rendered or publish-package evidence item corresponds to each active rule.
 - Subtitle/audio evidence when narration is present: SRT/ASR alignment report or manual timing note.

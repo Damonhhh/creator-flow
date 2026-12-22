@@ -20,7 +20,8 @@ Use this stage when choosing, scoring, or reframing a video topic. This includes
 
 ## Actions
 
-- State the viewer question in one sentence.
+- For a pool of leads, shortlist in three lines per idea. Who is trying to do what? Which result or failure can you show? What can the viewer do next? Keep these notes separate from approval and scoring.
+- Open the original source. For a tool claim, follow the task past the success message and inspect the returned file or outcome. Distinguish your own test, an example, and a third-party claim. Narrow the promise if the result is unavailable.
 - Decide whether this is front-stage value or only internal workflow talk.
 - Score the topic with the project calibration rubric when it is an AI mainline video.
 - Name the strongest reason it might fail, then revise or proceed.

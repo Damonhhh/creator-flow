@@ -60,19 +60,13 @@ $createdAt = Get-ExistingValue -Object $existing -Name "createdAt" -DefaultValue
 $existingRender = Get-ExistingValue -Object $existing -Name "latestRender"
 $existingRenderPath = Get-ExistingValue -Object $existingRender -Name "path"
 $existingRenderHash = Get-ExistingValue -Object $existingRender -Name "sha256"
-$renderPath = Resolve-OptionalPath -PathValue $LatestRender
+$renderPath = if ($LatestRender) { Resolve-OptionalPath -PathValue $LatestRender } else { $existingRenderPath }
 $renderHash = $null
-if ($renderPath -and (Test-Path -LiteralPath $renderPath)) {
+if ($renderPath -and (Test-Path -LiteralPath $renderPath -PathType Leaf)) {
   $renderHash = (Get-FileHash -LiteralPath $renderPath -Algorithm SHA256).Hash
 }
-elseif ($existingRender) {
-  $renderPath = $existingRenderPath
-  $renderHash = $existingRenderHash
-}
-$renderChanged = $false
-if ($LatestRender) {
-  $renderChanged = -not [string]::Equals([string]$existingRenderHash, [string]$renderHash, [System.StringComparison]::OrdinalIgnoreCase)
-}
+elseif ($LatestRender) { throw "Missing latest render: $LatestRender" }
+$renderChanged = $existingRenderHash -ne $renderHash
 
 $existingQa = Get-ExistingValue -Object $existing -Name "qa"
 $validAutomatedQa = @("", "not_run", "PASS", "FAIL")
@@ -83,12 +77,24 @@ $automatedQaValue = if ($AutomatedQa) { $AutomatedQa } else { Get-ExistingValue 
 $automatedReportValue = if ($AutomatedQaReport) { Resolve-OptionalPath $AutomatedQaReport } else { Get-ExistingValue -Object $existingQa -Name "automatedReport" }
 $humanReviewValue = Get-ExistingValue -Object $existingQa -Name "humanVisualReview"
 $humanStatus = Get-ExistingValue -Object $existingQa -Name "humanStatus" -DefaultValue "not_run"
-if ($renderChanged -and -not $HumanVisualReview) {
+$playbackStatus = Get-ExistingValue -Object $existingQa -Name "audiovisualReview" -DefaultValue "not_run"
+if ($renderChanged) {
+  if (-not $AutomatedQa) { $automatedQaValue = "not_run" }
+  if (-not $AutomatedQaReport) { $automatedReportValue = $null }
+}
+if ($renderChanged -or $automatedQaValue -ne 'PASS') {
   $humanReviewValue = $null
   $humanStatus = "not_run"
+  $playbackStatus = "not_run"
 }
-if ($HumanVisualReview) {
-  $resolvedHumanReview = Resolve-OptionalPath $HumanVisualReview
+$promoting = $StageStatus -in @('ready_for_wrap_up', 'pending_manual_publish') -or
+             ($CurrentStage -eq 'Publish Wrap Up' -and $StageStatus -eq 'complete')
+if ($HumanVisualReview -or $promoting) {
+  if ($automatedQaValue -ne 'PASS' -or -not $automatedReportValue) {
+    throw "Run automated QA on this render first."
+  }
+  $resolvedHumanReview = if ($HumanVisualReview) { Resolve-OptionalPath $HumanVisualReview } else { $humanReviewValue }
+  if (-not $resolvedHumanReview) { throw "Human review is required before wrap-up." }
   if (-not (Test-Path -LiteralPath $resolvedHumanReview)) {
     throw "Human visual review does not exist: $HumanVisualReview"
   }
@@ -96,13 +102,15 @@ if ($HumanVisualReview) {
     throw "A real latest render is required before human review can be marked PASS."
   }
   $validator = Join-Path $PSScriptRoot "test-video-human-visual-review.ps1"
-  $validationJson = & $validator -VideoDir $videoRoot -VideoPath $renderPath
+  $validationJson = & $validator -VideoDir $videoRoot -VideoPath $renderPath -QaReport $automatedReportValue
   $validation = (@($validationJson) -join "`n") | ConvertFrom-Json
+  if ($renderHash -ne $validation.reviewedVideoSha256) { throw "Render changed during review." }
   if (-not [string]::Equals([string]$validation.reviewPath, [string](Resolve-Path -LiteralPath $resolvedHumanReview).Path, (Get-CreatorFlowPathComparison))) {
     throw "HumanVisualReview is not the latest accepted review. Expected $($validation.reviewPath), got $resolvedHumanReview"
   }
   $humanReviewValue = $validation.reviewPath
   $humanStatus = "PASS"
+  $playbackStatus = $validation.audiovisualReview
 }
 
 $state = [ordered]@{
@@ -122,6 +130,7 @@ $state = [ordered]@{
     automated = $automatedQaValue
     automatedReport = $automatedReportValue
     humanStatus = $humanStatus
+    audiovisualReview = $playbackStatus
     humanVisualReview = $humanReviewValue
   }
   blockers = @($Blockers | Where-Object { -not [string]::IsNullOrWhiteSpace([string]$_) })

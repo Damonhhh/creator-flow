@@ -21,6 +21,9 @@ Use this stage when building or revising the HyperFrames composition, captions, 
 
 ## Actions
 
+- Give each beat one clear focus. Show the real action, then the result that answers the spoken question. For software proof use a real recording or a legible crop of the source. Label simulations and keep them out of evidence shots.
+- Carry the viewer's attention across the cut with the same object, action or question. Check the outgoing action, contact, response and hold at normal speed. Keep demo speech from competing with narration. Compare any reference-based sequence with the original interval before accepting it.
+
 - Build or update the composition using the recorded orientation.
 - Run `scripts\resolve-workflow-dependencies.ps1 -Stage Assembly -ProjectDir <video-dir>` before assembly. It delegates the actual scaffold to `initialize-video-renderer.ps1`; only rerun it with `-AcceptAction hyperframes` after the user approves that exact download. A custom renderer may be used when it satisfies the same project and QA contracts.
 - If `draft\production-director-plan.md` exists, implement only the constraints owned by Assembly: accepted shot order, J/L-cut intent, track hierarchy, color/input notes, and export requirements. Return missing shots or unsupported source assumptions to Material instead of improvising around them.

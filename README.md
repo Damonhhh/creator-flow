@@ -36,14 +36,16 @@ Windows 是当前完整主线。macOS Core Beta 使用 PowerShell 7、Python 3�
 你的选题与内容
   ↓
 Topic              选题结论、评分、风险和证据
-Script TTS         录音稿、音频、字幕与画幅决定
+Script TTS         录音稿、逐句画面草案、音频、字幕与画幅决定
 Material           来源候选、逐句素材表与 visual plan
 Assembly           可检查的工程与候选成片
-QA                 自动报告 + 绑定成片 SHA256 的人工关键帧复核
+QA                 同一版成片的自动报告、人工关键帧复核和原速带声审看记录
 Publish Wrap Up    成片、封面、发布文案和 publish/ 发布包
 ```
 
-自动 QA 通过后仍要看关键帧。CreatorFlow 不会把“脚本显示 PASS”当成“视频已经能发”。
+写稿时就要回答一个问题，观众在哪一秒能看到你说的结果？比如讲 AI 会议纪要，先找出原话和纪要里责任人不一致的那一行，再决定怎么录。配音完成后，用实际字幕时间校准[同一张画面表](examples/minimal-video-project/draft/visual-plan/material-beat-map.md)。
+
+**旧项目重新收尾时**，请对当前成片重跑自动 QA，按新模板复核关键帧并原速带声看完全片。旧报告缺少成片哈希，无法直接沿用。[查看复核格式和豁免范围](docs/project-contract.md)。
 
 ## 最快开始
 
@@ -119,10 +121,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\resolve-workflow-d
 | 阶段 | 主要工作 | 完成证据 |
 | --- | --- | --- |
 | Topic | 选题、评分、否决理由 | 选题决策与证据 |
-| Script TTS | 录音稿、声音、字幕、画幅 | 锁定脚本与实际音频/SRT |
+| Script TTS | 逐句安排画面，核对证据，再录音 | 画面草案、锁定脚本与实际音频/SRT |
 | Material | 来源、素材、逐句视觉任务 | `source-candidates.md`、`material-beat-map.md` |
 | Assembly | 工程组装与渲染 | 工程检查和候选成片 |
-| QA | 自动检查与人工关键帧复核 | QA 报告、`human-visual-review-vNN.md` |
+| QA | 自动检查、人工关键帧复核、原速带声审看 | QA 报告、`human-visual-review-vNN.md` |
 | Publish Wrap Up | 封面、文案、发布包与收尾 | `publish\`、状态与同步记录 |
 
 ## 真实案例与两个可运行起点

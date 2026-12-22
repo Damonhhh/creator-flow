@@ -37,10 +37,10 @@ When a video project already exists, read `project-state.json` first when presen
 | Stage | Use When | Reference |
 | --- | --- | --- |
 | Topic | choosing, scoring, reframing, or rejecting a topic | `references\stage-topic.md` |
-| Script TTS | writing spoken narration, public copy, TTS, SRT, or orientation decision | `references\stage-script-tts.md` |
+| Script TTS | designing narration and pictures together, checking sources before voice generation, SRT or orientation | `references\stage-script-tts.md` |
 | Material | sourcing proof/texture/explain assets, beat maps, motion jobs, tool handoffs | `references\stage-material.md` |
 | Assembly | HyperFrames composition, captions, timeline, animation, render candidate | `references\stage-assembly.md` |
-| QA | draft QA, frame inspection, subtitle/evidence/readability checks | `references\stage-qa.md` |
+| QA | automated checks, inspected images and continuous playback with sound | `references\stage-qa.md` |
 | Publish Wrap Up | covers, publish copy, final package, sync, `收尾`, `可以发`, `准备发布` | `references\stage-publish-wrap-up.md` |
 
 If a late-stage failure clearly belongs to an earlier owner, return to that stage instead of patching symptoms.

@@ -15,7 +15,7 @@ Use this stage when producing covers, publishing copy, final package files, sync
 ## Inputs
 
 - QA-approved final render.
-- QA report and frame-inspection evidence.
+- Current render's draft QA report, frame review and playback result. Preserve `USER_WAIVED` as such in the handoff. Recheck the hash before copying.
 - Final script or transcript used by the approved render.
 - Final subtitles when present.
 - Cover source assets, title, body copy, tags, first comment, and collection name.

@@ -19,6 +19,15 @@ Use this stage when writing the spoken script, polishing titles or openings, pre
 
 ## Actions
 
+### Before locking narration
+
+1. Write the title, cover idea and first spoken sentence around one verifiable result. Decide what the viewer can see in the first two seconds. Keep production instructions out of the narration.
+2. For new visuals or a visual rework, inspect a relevant reference clip in the intended aspect ratio before designing shots. Save consecutive frames, source identifier, time range and source SHA256 locally. Note what changes at the cut and why. Keep references separate from licensed production assets. If no suitable clip is available, flag that gap and continue independent script work.
+3. Start `draft/visual-plan/material-beat-map.md` now. Give each spoken unit a stable `LINE##` and `VT##`, a visible subject, action and result, a source you can actually obtain, and a fallback. Show how that result leads to the next question. Estimate timing until real audio exists.
+4. Check the hardest proof first. If it cannot be shown, narrow the unlocked claim or return the problem to Topic. With existing audio, mark the gap and preserve the recording. When borrowing a cut, test it with your own material and compare the playable sequence to the reference.
+
+### Narration and timing
+
 - Run `scripts\resolve-workflow-dependencies.ps1 -Stage ScriptTTS -TtsConfigPath <local-config>` before generating narration. In its default mode it only reports readiness and fallbacks.
 - Keep `existing-audio` as a complete supported route. When IndexTTS2 is selected, treat source, Python runtime, model checkpoints, and private reference audio as separate gates. Ask for approval for only the next proposed action; cloning source does not authorize package or model downloads.
 - Write `录音稿.txt` as spoken narration only.
